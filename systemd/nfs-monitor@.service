@@ -1,0 +1,11 @@
+[Unit]
+Description=NFS connectivity monitor (%i) -> Home Assistant
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+EnvironmentFile=/etc/nfs-monitor/%i.env
+ExecStart=/usr/local/bin/nfs_monitor.sh
+User=root
+Group=root
