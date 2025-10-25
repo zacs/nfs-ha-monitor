@@ -29,14 +29,39 @@ CURL_INSECURE=false
 
 ## Multiple mounts
 
-```bash
-INSTANCE=photos-nfs ENTITY_ID="binary_sensor.photos_nfs_online" MOUNTPOINT="/mnt/photos" \
-HA_URL="http://homeassistant.local:8123" HA_TOKEN="REDACTED" \
-curl -fsSL https://raw.githubusercontent.com/zacs/nfs-ha-monitor/main/scripts/install.sh | sudo bash
+Just use a different `INSTANCE`. Like this:
+
+```
+# Instance 1
+sudo env INSTANCE="bama" \
+HA_URL="http://homeassistant.local:8123" \
+HA_TOKEN="YOUR_LONG_LIVED_TOKEN" \
+ENTITY_ID="binary_sensor.bama_nfs_online" \
+MOUNTPOINT="/nfs/media" \
+bash -c "$(curl -fsSL https://raw.githubusercontent.com/zacs/nfs-ha-monitor/main/scripts/install.sh)"
+
+# Instance 2
+sudo env INSTANCE="photos" \
+HA_URL="http://homeassistant.local:8123" \
+HA_TOKEN="YOUR_LONG_LIVED_TOKEN" \
+ENTITY_ID="binary_sensor.photos_nfs_online" \
+MOUNTPOINT="/nfs/photos" \
+HEARTBEAT_SECS=120 \
+bash -c "$(curl -fsSL https://raw.githubusercontent.com/zacs/nfs-ha-monitor/main/scripts/install.sh)"
+
+# Instance 3
+sudo env INSTANCE="backups" \
+HA_URL="http://homeassistant.local:8123" \
+HA_TOKEN="YOUR_LONG_LIVED_TOKEN" \
+ENTITY_ID="binary_sensor.backups_nfs_online" \
+MOUNTPOINT="/mnt/backups" \
+PROBE_TIMEOUT=8 \
+bash -c "$(curl -fsSL https://raw.githubusercontent.com/zacs/nfs-ha-monitor/main/scripts/install.sh)"
 ```
 
 ## Uninstall
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/zacs/nfs-ha-monitor/main/scripts/uninstall.sh | sudo INSTANCE=media-nfs bash
+sudo env INSTANCE="media-nfs" \
+bash -c "$(curl -fsSL https://raw.githubusercontent.com/zacs/nfs-ha-monitor/main/scripts/uninstall.sh)"
 ```
