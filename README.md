@@ -10,15 +10,22 @@ Tiny NFS connectivity monitor that **pushes** a Home Assistant `binary_sensor` v
 ## Quick install
 
 ```bash
-INSTANCE=media-nfs \
+sudo env INSTANCE="media-nfs" \
 HA_URL="http://homeassistant.local:8123" \
-HA_TOKEN="REDACTED" \
+HA_TOKEN="YOUR_LONG_LIVED_TOKEN" \
 ENTITY_ID="binary_sensor.nfs_online" \
 MOUNTPOINT="/mnt/media_nfs" \
-curl -fsSL https://raw.githubusercontent.com/zacs/nfs-ha-monitor/main/scripts/install.sh | sudo bash
+bash -c "$(curl -fsSL https://raw.githubusercontent.com/zacs/nfs-ha-monitor/main/scripts/install.sh)"
 ```
 
 > Optional: `TEST_PATH`, `PROBE_TIMEOUT` (default 5), `HEARTBEAT_SECS` (default 300), `CURL_INSECURE=true`
+
+```
+TEST_PATH="/mnt/media_nfs"
+PROBE_TIMEOUT=5
+HEARTBEAT_SECS=300
+CURL_INSECURE=false
+```
 
 ## Multiple mounts
 
